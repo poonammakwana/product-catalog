@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: practice
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/practice_db
+    username: practice_user
+    password: practice_pass
+
+  elasticsearch:
+    repositories:
+      enabled: true
+    uris: http://localhost:9200
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 20
+        queue-capacity: 100
+        thread-name-prefix: "async-"
+        keep-alive: "60s"
